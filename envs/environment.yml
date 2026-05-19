@@ -1,0 +1,41 @@
+name: perturbseq
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+
+  # workflow
+  - snakemake-minimal>=7.32
+
+  # single-cell analysis
+  - scanpy>=1.9
+  - anndata>=0.9
+  - leidenalg
+
+  # data wrangling
+  - pandas>=2.0
+  - numpy>=1.24
+  - scipy>=1.10
+
+  # plotting
+  - matplotlib>=3.7
+  - seaborn>=0.12
+
+  # doublet detection
+  - scrublet
+
+  # bioinformatics utilities
+  - pysam
+  - pyroe
+
+  # jupyter
+  - jupyterlab
+  - ipykernel
+
+  - pip:
+    - pydeseq2>=0.4
+    - gseapy>=1.0
+    - pertpy

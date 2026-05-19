@@ -1,0 +1,42 @@
+# ── Dataset paths ────────────────────────────────────────────────────────────
+data:
+  fastq_dir: data/fastq
+  genome_dir: data/genome          # STAR genome index directory
+  gtf: data/genome/genes.gtf
+  guide_whitelist: data/guides/guide_whitelist.txt
+  count_matrix_dir: data/count_matrices  # pre-computed STARsolo output (optional)
+
+# ── Guide assignment ──────────────────────────────────────────────────────────
+guide_assignment:
+  min_guide_umi: 5        # minimum UMI count to assign a guide
+  max_guides_per_cell: 1  # cells with more guides are flagged as multiplets
+
+# ── QC thresholds ────────────────────────────────────────────────────────────
+qc:
+  min_cells: 3            # min cells a gene must appear in (sc.pp.filter_genes)
+  min_genes: 200          # min genes per cell (sc.pp.filter_cells)
+  max_genes: 6000         # max genes per cell (removes likely doublets)
+  max_pct_mito: 20        # max mitochondrial gene percentage
+  run_doublet_detection: true   # run Scrublet doublet detection
+
+# ── Normalization & dimensionality reduction ──────────────────────────────────
+normalization:
+  target_sum: 1e4         # counts per cell after normalization
+  n_top_genes: 2000       # highly variable genes to select
+  n_pcs: 50               # number of PCs for PCA
+  n_neighbors: 15         # neighbors for UMAP graph
+  umap_min_dist: 0.3
+
+# ── Differential expression ───────────────────────────────────────────────────
+de:
+  control_guide: "non-targeting"  # label used for non-targeting controls
+  min_cells_per_group: 10         # skip perturbations with fewer cells
+  alpha: 0.05                     # adjusted p-value cutoff
+  lfc_threshold: 0.5              # |log2FC| threshold for significance
+
+# ── Downstream analysis ───────────────────────────────────────────────────────
+downstream:
+  gsea_gene_sets:
+    - "MSigDB_Hallmark_2020"
+    - "KEGG_2021_Human"
+  perturbation_cluster_resolution: 0.5
