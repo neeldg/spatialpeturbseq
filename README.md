@@ -102,4 +102,6 @@ results/
 
 ## Requirements
 
-See `envs/environment.yml`. Core dependencies: Python 3.10, Snakemake, Scanpy, AnnData, pydeseq2, gseapy.
+See `envs/environment.yml`. Core dependencies: Python 3.10, Snakemake, Scanpy, AnnData, pydeseq2, gseapy. 
+
+[ndg]
