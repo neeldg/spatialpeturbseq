@@ -1,0 +1,16 @@
+data/
+results/
+logs/
+.snakemake/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.ipynb_checkpoints/
+.ipynb_checkpoints/
+*.h5ad
+*.h5
+*.loom
+*.zarr
+.env
+*.log
